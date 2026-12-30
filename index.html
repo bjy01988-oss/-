@@ -40814,16 +40814,70 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">18/12/2026 </td>
             <td style="color: red;">0</td>
             <td style="color: red;">18/12/2026 </td>
-            <td style="color: blue;">MT </td>
-
-</tr> 
-
-
- 
-
+            <td style="color: blue;">MT
+			</td>
+</tr>
      </tbody>
 </table>
+<div style="text-align: center; margin-top: 20px; padding: 10px; font-size: 13px; color: #555; border-top: 1px solid #ddd;">
+  अंतिम अपडेट (Last Updated): <span id="last-updated"></span>
+</div>
 
+<script>
+  const modDate = new Date(document.lastModified);
+  const options = { 
+    day: '2-digit', month: '2-digit', year: 'numeric', 
+    hour: '2-digit', minute: '2-digit', hour12: true 
+  };
+  document.getElementById("last-updated").innerText = modDate.toLocaleString('en-IN', options);
+</script>
+		<!-- ऊपर और नीचे जाने वाले बटन का डिज़ाइन (CSS) -->
+<style>
+  html {
+    scroll-behavior: smooth; /* पेज आराम से स्क्रॉल होगा */
+  }
+  .scroll-btn-container {
+    position: fixed;
+    bottom: 20px;
+    right: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 9999;
+  }
+  .scroll-btn {
+    background-color: #1a237e; /* आपकी टेबल की हेडिंग से मिलता-जुलता गहरा नीला रंग */
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+  }
+  .scroll-btn:active {
+    background-color: #b71c1c; /* क्लिक करने पर लाल रंग */
+  }
+</style>
+
+<!-- स्क्रीन पर दिखने वाले बटन -->
+<div class="scroll-btn-container">
+  <button class="scroll-btn" onclick="goTop()" title="सबसे ऊपर जाएं">↑</button>
+  <button class="scroll-btn" onclick="goBottom()" title="सबसे नीचे जाएं">↓</button>
+</div>
+
+<!-- बटन काम करने का कोड (JavaScript) -->
+<script>
+  function goTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function goBottom() {
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+  }
+</script>
+			
  <script>
 function filterTable() {
     var selectedBill = document.getElementById("billFilter").value;
@@ -40849,7 +40903,6 @@ function filterTable() {
     }
 }
 </script>
- 
 <script>
 // नए सर्च बॉक्स को वेबपेज लोड होते ही ड्रॉप-डाउन के ठीक ऊपर जोड़ने का स्क्रिप्ट लॉजिक
 window.addEventListener('DOMContentLoaded', () => {
@@ -40934,6 +40987,5 @@ function filterTable() {
     }
 }
 </script>
-
 </body>
 </html>

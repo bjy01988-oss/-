@@ -108,13 +108,19 @@ th {
         <h1>कार्यालय पुलिस अधीक्षक, जिला-शहडोल (म0प्र0) </h1>
         <h2>"कंटेनजेंसी शाखा">><< मासिक बिल रिपोर्ट वित्तीय वर्ष 2026-27</h2>
     </div>
-  
-
-    
-
-<div class="filter-container">
-
-   
+<!-- पहला ड्राप डाउन: संबंधित का नाम -->
+    <div class="filter-group">
+        <label for="itemFilter">संबंधित का नाम चुनें:</label>
+        <select id="itemFilter" onchange="filterTable()">
+            <option value="all">सभी संबंधित दिखाएं (All Related)</option>
+<option value= "RK" > RK </option>
+<option value= "RI" > RI </option>
+<option value= "MT" > MT </option>
+<option value= "CNTG" > CNTG </option>
+<option value= "Mcell" > MCell </option>
+</select>
+    </div>
+			
     <!-- दूसरा ड्राप डाउन: मद का नाम -->
     <div class="filter-group">
         <label for="itemFilter">मद का नाम चुनें:</label>
@@ -394,7 +400,7 @@ th {
 
         </select>
     </div>
- <!-- पहला ड्राप डाउन: बिल नंबर -->
+ <!-- चौथा ड्राप डाउन: बिल नंबर -->
     <div class="filter-group">
         <label for="billFilter">बिल नंबर चुनें:</label>
         <select id="billFilter" onchange="filterTable()">
@@ -40838,8 +40844,8 @@ FVC Bill/200027347045</td>
   }
   .scroll-btn-container {
     position: fixed;
-    bottom: 20px;
-    right: 15px;
+    top: 20px;
+    left: 15px;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -40877,38 +40883,42 @@ FVC Bill/200027347045</td>
     window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
   }
 </script>
-			
- <script>
+<script>			
+ // मुख्य फ़िल्टर फ़ंक्शन जो टेबल डेटा को अपडेट करता है
 function filterTable() {
     var selectedBill = document.getElementById("billFilter").value;
     var selectedItem = document.getElementById("itemFilter").value;
     var selectedFirm = document.getElementById("firmFilter").value;
+    var selectedRelated = document.getElementById("RelatedFilter").value;
     
-    var rows = document.getElementsByClassName("bill-row");
+	var rows = document.getElementsByClassName("bill-row");
 
     for (var i = 0; i < rows.length; i++) {
         var rowBill = rows[i].getAttribute("data-bill");
         var rowItem = rows[i].getAttribute("data-item");
         var rowFirm = rows[i].getAttribute("data-firm");
+		var rowRelated = rows[i].getAttribute("data-Related");
+		
 
         var billMatches = (selectedBill === "all" || rowBill === selectedBill);
         var itemMatches = (selectedItem === "all" || rowItem === selectedItem);
         var firmMatches = (selectedFirm === "all" || rowFirm === selectedFirm);
+		var RelatedMatches = (selectedRelated === "all" || rowRelated === selectedRelated);
 
-        if (billMatches && itemMatches && firmMatches) {
+        if (billMatches && itemMatches && firmMatches && relatedMatches) {
             rows[i].style.display = ""; 
         } else {
             rows[i].style.display = "none"; 
         }
     }
 }
-</script>
-<script>
+		
 // नए सर्च बॉक्स को वेबपेज लोड होते ही ड्रॉप-डाउन के ठीक ऊपर जोड़ने का स्क्रिप्ट लॉजिक
 window.addEventListener('DOMContentLoaded', () => {
     setupDropdownSearch("billFilter", "बिल नंबर खोजें...");
     setupDropdownSearch("itemFilter", "मद का नाम खोजें...");
     setupDropdownSearch("firmFilter", "फर्म/विक्रेता खोजें...");
+	setupDropdownSearch("RelatedFilter", "संबंधित खोजें...");
 });
 
 function setupDropdownSearch(dropdownId, placeholderText) {
@@ -40960,31 +40970,6 @@ function setupDropdownSearch(dropdownId, placeholderText) {
         // मुख्य टेबल डेटा को तुरंत रिफ्रेश करें
         filterTable();
     });
-}
-
-// मुख्य फ़िल्टर फ़ंक्शन जो टेबल डेटा को अपडेट करता है
-function filterTable() {
-    var selectedBill = document.getElementById("billFilter").value;
-    var selectedItem = document.getElementById("itemFilter").value;
-    var selectedFirm = document.getElementById("firmFilter").value;
-    
-    var rows = document.getElementsByClassName("bill-row");
-
-    for (var i = 0; i < rows.length; i++) {
-        var rowBill = rows[i].getAttribute("data-bill");
-        var rowItem = rows[i].getAttribute("data-item");
-        var rowFirm = rows[i].getAttribute("data-firm");
-
-        var billMatches = (selectedBill === "all" || rowBill === selectedBill);
-        var itemMatches = (selectedItem === "all" || rowItem === selectedItem);
-        var firmMatches = (selectedFirm === "all" || rowFirm === selectedFirm);
-
-        if (billMatches && itemMatches && firmMatches) {
-            rows[i].style.display = ""; 
-        } else {
-            rows[i].style.display = "none"; 
-        }
-    }
 }
 </script>
 </body>

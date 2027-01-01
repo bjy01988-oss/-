@@ -1,132 +1,135 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>व्यय और भुगतान विवरणिका</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: BLACK;
-            margin: 0;
-            padding: 20px;
-            min-height: 100vh;
-        }
+    	<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    	<title>कंटेनजेंसी</title>
+    	<style>
+        		body{
+            				font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            				color: BLACK;
+            				margin: 0;
+            				padding: 20px;
+            				min-height: 100vh;
+        					}
         
-        .header {
-            text-align: center;
-            border-bottom: 3px double #1e3c72;
-            padding-bottom: 15px;
-            margin-bottom: 25px;
-        }
+        		.header {
+            				text-align: center;
+            				border-bottom: 3px double #1e3c72;
+            				padding-bottom: 15px;
+            				margin-bottom: 25px;
+        					}
 
-        .header h1 {
-            color: #1e3c72;
-            margin: 0;
-            font-size: 28px;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
+        		.header h1 	{
+            				color: #1e3c72;
+            				margin: 0;
+            				font-size: 28px;
+            				font-weight: bold;
+            				text-transform: uppercase;
+            				letter-spacing: 1px;
+       						}
 
-        .header h2 {
-            color: #d9534f;
-            margin: 10px 0 0 0;
-            font-size: 20px;
-            font-weight: 600;
-        }
+        		.header h2 	{
+            				color: #d9534f;
+            				margin: 10px 0 0 0;
+            				font-size: 20px;
+            				font-weight: 600;
+        					}
 
-        .filter-container {
-            margin-bottom: 20px;
-            background: linear-gradient(135deg, #FF0000 0%, #2B6CB0 100%);
-            padding: 15px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            display: flex;
-            gap: 20px;
-        }
+        		.filter-container 	{
+            				margin-bottom: 20px;
+            				background: linear-gradient(135deg, #FF0000 0%, #2B6CB0 100%);
+            				padding: 15px;
+            				border: 1px solid #ddd;
+            				border-radius: 4px;
+            				display: flex;
+            				gap: 20px;
+        					}
 
-        .filter-group {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
-        select {
-            padding: 8px 12px;
-            font-size: 14px;
-            border-radius: 4px;
-            border: 1px solid #ccc;
-            width: 220px;
-        }
-        label {
-            font-weight: bold;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 12px;
-        }
-        th, td {
-            border: 1px solid #dddddd;
-            text-align: left;
-            padding: 6px;
-        }
-        th {
-            background-color: #f2f2f2;
-            font-weight: bold;
-        }
+        		.filter-group 	{
+            				display: flex;
+            				flex-direction: column;
+            				gap: 5px;
+        					}
+        		select 		{
+           					padding: 8px 12px;
+            				font-size: 14px;
+            				border-radius: 4px;
+            				border: 1px solid #ccc;
+            				width: 220px;
+        					}
+        		label 		{
+            				font-weight: bold;
+        					}
+        		table 		{
+            				width: 100%;
+            				border-collapse: collapse;
+            				font-size: 12px;
+        					}
+        		th, td 		{
+            				border: 1px solid #dddddd;
+            				text-align: left;
+            				padding: 6px;
+       						}
+        		th 			{
+            				background-color: #f2f2f2;
+            				font-weight: bold;
+        					}
  
 /* 3. हेडिंग को अपनी जगह पर जमाने का अचूक कोड */
-th {
-    position: sticky;
-    top: 0;           /* डिब्बे में सबसे ऊपर लॉक रहेगा */
-    background-color: #333 !important; /* चारकोल ग्रे रंग */
-    color: #ffffff;
-    font-weight: bold;
-    z-index: 10;
-    border-bottom: 2px solid #111;
-    border-right: 1px solid #dddddd;
-    padding: 8px 6px;
-}
-        tr:nth-child(even) {
-            background-color: #f9f9f9;
-        }
-        .text-right {
-            text-align: right;
-        }
-        .text-center {
-            text-align: center;
-        }
-    </style>
-</head>
+				th 			{
+    						position: sticky;
+    						top: 0;           /* डिब्बे में सबसे ऊपर लॉक रहेगा */
+    						background-color: #333 !important; /* चारकोल ग्रे रंग */
+    						color: #ffffff;
+    						font-weight: bold;
+    						z-index: 10;
+    						border-bottom: 2px solid #111;
+    						border-right: 1px solid #dddddd;
+    						padding: 8px 6px;
+							}
+        		tr:nth-child(even) 	{
+            				background-color: #f9f9f9;
+        					}
+        		.text-right {
+            				text-align: right;
+        					}
+        		.text-center{
+            				text-align: center;
+       						}
+    	</style>
+	</head>
 <body>
 
 
 
 <!-- हेडिंग सेक्शन -->
     <div class="header">
-        <h1>कार्यालय पुलिस अधीक्षक, जिला-शहडोल (म0प्र0) </h1>
-        <h2>"कंटेनजेंसी शाखा">><< मासिक बिल रिपोर्ट वित्तीय वर्ष 2026-27</h2>
-    </div>
-<!-- पहला ड्राप डाउन: संबंधित का नाम -->
-    <div class="filter-group">
-        <label for="itemFilter">संबंधित का नाम चुनें:</label>
-        <select id="itemFilter" onchange="filterTable()">
-            <option value="all">सभी संबंधित दिखाएं (All Related)</option>
+        		<h1>कार्यालय पुलिस अधीक्षक, जिला-शहडोल (म0प्र0) </h1>
+        		<h2>"कंटेनजेंसी शाखा">><< मासिक बिल रिपोर्ट वित्तीय वर्ष 2026-27</h2>
+    	</div>
+  
+	<div class="filter-container">
+
+   	 	<!-- पहला ड्राप डाउन: संबंधित का नाम -->
+    	<div class="filter-group">
+        		<label for="relatedFilter">संबंधित का नाम चुनें:</label>
+        		<select id="relatedFilter" onchange="filterTable()">
+<option value="all">सभी संबंधित दिखाएं (All Related)</option>
 <option value= "RK" > RK </option>
 <option value= "RI" > RI </option>
 <option value= "MT" > MT </option>
-<option value= "CNTG" > CNTG </option>
-<option value= "Mcell" > MCell </option>
-</select>
-    </div>
-			
-    <!-- दूसरा ड्राप डाउन: मद का नाम -->
-    <div class="filter-group">
-        <label for="itemFilter">मद का नाम चुनें:</label>
-        <select id="itemFilter" onchange="filterTable()">
-            <option value="all">सभी मद दिखाएं (All Items)</option>
-            <option value= "ATITHI VYAY DEF" > ATITHI VYAY DEF </option>
+<option value= "Mcell" > Mcell </option>		
+<option value= "BC" > BC </option>
+	  	</select>
+   	</div>	
+		
+<!-- दूसरा ड्राप डाउन: मद का नाम -->
+    	<div class="filter-group">
+        		<label for="itemFilter">मद का नाम चुनें:</label>
+        		<select id="itemFilter" onchange="filterTable()">
+		<option value="all">सभी मद दिखाएं (All Items)</option>
+<option value= "ATITHI VYAY DEF" > ATITHI VYAY DEF </option>
 <option value= "ATITHI VYAY IGP" > ATITHI VYAY IGP </option>
 <option value= "BHOJAN MAHILA" > BHOJAN MAHILA </option>
 <option value= "BROUNING DEF" > BROUNING DEF </option>
@@ -196,16 +199,15 @@ th {
 <option value= "VYAV KARO DEF" > VYAV KARO DEF </option>
 <option value= "WHN ANU DEF" > WHN ANU DEF </option>
       
-
-        </select>
-    </div>
+        		</select>
+	</div>
 
  <!-- तीसरा ड्राप डाउन: फर्म/विक्रेता का नाम -->
-    <div class="filter-group">
-        <label for="firmFilter">फर्म/विक्रेता चुनें:</label>
-        <select id="firmFilter" onchange="filterTable()">
-			  <option value="all">सभी फर्म/विक्रेता दिखाएं (All firms)</option>
-           <option value= "07वी वाहिनी पुलिस पेट्रोल पम्प जहांगीराबाद भोपाल (पेट्रोल पम्प)" > 07वी वाहिनी पुलिस पेट्रोल पम्प जहांगीराबाद भोपाल (पेट्रोल पम्प) </option>
+    	<div class="filter-group">
+        		<label for="firmFilter">फर्म/विक्रेता चुनें:</label>
+        		<select id="firmFilter" onchange="filterTable()">
+		<option value="all">सभी फर्म/विक्रेता दिखाएं (All firms)</option>
+<option value= "07वी वाहिनी पुलिस पेट्रोल पम्प जहांगीराबाद भोपाल (पेट्रोल पम्प)" > 07वी वाहिनी पुलिस पेट्रोल पम्प जहांगीराबाद भोपाल (पेट्रोल पम्प) </option>
 <option value= "A.O. B.S.N.L. Shahdol" > A.O. B.S.N.L. Shahdol </option>
 <option value= "ASM मुस्कान आटो पार्ट्स (आरक्षक 349 अभिषेक दीक्षित जिविशा द्वारा भुगतान)" > ASM मुस्कान आटो पार्ट्स (आरक्षक 349 अभिषेक दीक्षित जिविशा द्वारा भुगतान) </option>
 <option value= "R.A.O.MPP KVV CL. " > R.A.O.MPP KVV CL.  </option>
@@ -398,15 +400,14 @@ th {
 <option value= "हनुमान बाग किसान सेवा केन्द्र खैरहा (पेट्रोल पम्प)" > हनुमान बाग किसान सेवा केन्द्र खैरहा (पेट्रोल पम्प) </option>
 <option value= "होटल ग्रैंड एम्पायर" > होटल ग्रैंड एम्पायर </option>
 
-        </select>
-    </div>
+        		</select>
+    	</div>
+
  <!-- चौथा ड्राप डाउन: बिल नंबर -->
-    <div class="filter-group">
-        <label for="billFilter">बिल नंबर चुनें:</label>
-        <select id="billFilter" onchange="filterTable()">
-            <option value="all">सभी बिल दिखाएं (All Bills)</option>          
-          
-            <option value= "15" > 15 </option>
+    	<div class="filter-group">
+        		<label for="billFilter">बिल नंबर चुनें:</label>
+        		<select id="billFilter" onchange="filterTable()">
+  		<option value="all">सभी बिल दिखाएं (All Bills)</option>          
 <option value= "15" > 15 </option>
 <option value= "55" > 55 </option>
 <option value= "56" > 56 </option>
@@ -692,33 +693,33 @@ th {
 <option value= "1558" > 1558 </option>
 
 
-        </select>
-    </div>
+        		</select>
+    	</div>
 
 </div>
 
-<table id="billTable">
-    <thead>
-        <tr>
-            <th>बिल नंबर</th>
-            <th>बिल दिनांक</th>
-            <th>मद का नाम</th>
-            <th>SR</th>
-            <th>Name and Address</th>
-            <th>SV NO.</th>
-            <th>Date</th>
-            <th>Gross Amt.</th>
-            <th>GST TDS</th>
-            <th>INC. TDS</th>
-            <th>Net Amt.</th>
-    		<th>FVC No</th>
-            <th>FVC Date</th>
-        	<th>Vc No</th>
-            <th>Pay Dt.</th>
-	<th>RELATED</th>
-        </tr>
-    </thead>
-    <tbody>
+	<table id="billTable">
+    	<thead>
+       		<tr>
+            			<th>बिल नंबर</th>
+            			<th>बिल दिनांक</th>
+            			<th>मद का नाम</th>
+            			<th>SR</th>
+            			<th>Name and Address</th>
+            			<th>SV NO.</th>
+            			<th>Date</th>
+            			<th>Gross Amt.</th>
+            			<th>GST TDS</th>
+            			<th>INC. TDS</th>
+           			<th>Net Amt.</th>
+    			<th>FVC No</th>
+            			<th>FVC Date</th>
+        			<th>Vc No</th>
+            			<th>Pay Dt.</th>
+			<th>RELATED</th>
+        		</tr>
+    	</thead>
+    	<tbody>
       
 <tr class="bill-row" data-bill="15" data-item="GST" data-firm="RESERVE BANK OF INDIA">
             <td>15</td>
@@ -736,7 +737,7 @@ th {
             <td style="color: blue;">02/04/2026 </td>
             <td style="color: red;">1</td>
             <td style="color: red;">02/04/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="55" data-item="TELEFONE DEF" data-firm="A.O. B.S.N.L. Shahdol">
@@ -755,7 +756,7 @@ th {
             <td style="color: blue;">08/04/2026 </td>
             <td style="color: red;">37</td>
             <td style="color: red;">09/04/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="56" data-item="TELEFONE CID" data-firm="A.O. B.S.N.L. Shahdol">
@@ -774,7 +775,7 @@ th {
             <td style="color: blue;">08/04/2026 </td>
             <td style="color: red;">35</td>
             <td style="color: red;">09/04/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="57" data-item="TELEFONE IGP" data-firm="A.O. B.S.N.L. Shahdol">
@@ -793,7 +794,7 @@ th {
             <td style="color: blue;">08/04/2026 </td>
             <td style="color: red;">36</td>
             <td style="color: red;">09/04/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="69" data-item="ELECTRIC cctv DEF" data-firm="R.A.O.MPP KVV CL.">
@@ -812,7 +813,7 @@ th {
             <td style="color: blue;">09/04/2026 </td>
             <td style="color: red;">46</td>
             <td style="color: red;">13/04/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="74" data-item="ELECTRIC DEF" data-firm="R.A.O.MPP KVV CL.">
@@ -831,7 +832,7 @@ th {
             <td style="color: blue;">15/04/2026 </td>
             <td style="color: red;">64</td>
             <td style="color: red;">16/04/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="75" data-item="ELECTRIC CID" data-firm="R.A.O.MPP KVV CL.">
@@ -850,7 +851,7 @@ th {
             <td style="color: blue;">15/04/2026 </td>
             <td style="color: red;">65</td>
             <td style="color: red;">16/04/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="76" data-item="ELECTRIC IGP" data-firm="R.A.O.MPP KVV CL.">
@@ -869,7 +870,7 @@ th {
             <td style="color: blue;">15/04/2026 </td>
             <td style="color: red;">66</td>
             <td style="color: red;">16/04/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="139" data-item="VYAV KARO DEF" data-firm="श्री हरमीत सिंह रुपराह वकील नई दिल्ली">
@@ -888,7 +889,7 @@ th {
             <td style="color: blue;">22/04/2026 </td>
             <td style="color: red;">103</td>
             <td style="color: red;">24/04/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="140" data-item="STATIONARY DEF" data-firm="ओम स्क्रीन प्रिंटर्स">
@@ -3415,7 +3416,7 @@ th {
             <td style="color: blue;">06/05/2026 </td>
             <td style="color: red;">5</td>
             <td style="color: red;">06/05/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="271" data-item="POL DEF" data-firm="प्रहलाद राय प्रेमप्रकाश बुढार (पेट्रोल पम्प)">
@@ -5714,7 +5715,7 @@ th {
             <td style="color: blue;">13/05/2026 </td>
             <td style="color: red;">66</td>
             <td style="color: red;">15/05/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="283" data-item="TELEFONE IGP" data-firm="A.O. B.S.N.L. Shahdol">
@@ -5733,7 +5734,7 @@ th {
             <td style="color: blue;">13/05/2026 </td>
             <td style="color: red;">63</td>
             <td style="color: red;">15/05/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="284" data-item="TELEFONE CID" data-firm="A.O. B.S.N.L. Shahdol">
@@ -5752,7 +5753,7 @@ th {
             <td style="color: blue;">13/05/2026 </td>
             <td style="color: red;">64</td>
             <td style="color: red;">15/05/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="285" data-item="ELECTRIC cctv DEF" data-firm="R.A.O.MPP KVV CL.">
@@ -5771,7 +5772,7 @@ th {
             <td style="color: blue;">13/05/2026 </td>
             <td style="color: red;">68</td>
             <td style="color: red;">18/05/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="286" data-item="ELECTRIC DEF" data-firm="R.A.O.MPP KVV CL.">
@@ -5790,7 +5791,7 @@ th {
             <td style="color: blue;">13/05/2026 </td>
             <td style="color: red;">71</td>
             <td style="color: red;">18/05/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="287" data-item="ELECTRIC IGP" data-firm="R.A.O.MPP KVV CL.">
@@ -5809,7 +5810,7 @@ th {
             <td style="color: blue;">13/05/2026 </td>
             <td style="color: red;">69</td>
             <td style="color: red;">18/05/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="288" data-item="ELECTRIC CID" data-firm="R.A.O.MPP KVV CL.">
@@ -5828,7 +5829,7 @@ th {
             <td style="color: blue;">13/05/2026 </td>
             <td style="color: red;">65</td>
             <td style="color: red;">15/05/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="309" data-item="MPTC66" data-firm="शोहराब अली">
@@ -5847,7 +5848,7 @@ th {
             <td style="color: blue;">13/05/2026 </td>
             <td style="color: red;">44</td>
             <td style="color: red;">15/05/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="309" data-item="MPTC66" data-firm="राघवेन्द्र सिंह">
@@ -5866,7 +5867,7 @@ th {
             <td style="color: blue;">13/05/2026 </td>
             <td style="color: red;">44</td>
             <td style="color: red;">15/05/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="310" data-item="WHN ANU DEF" data-firm="फर्स्ट टाउन गैरेज शहडोल">
@@ -6493,7 +6494,7 @@ th {
             <td style="color: blue;">27/05/2026 </td>
             <td style="color: red;">12</td>
             <td style="color: red;">01/06/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="401" data-item="POL DEF" data-firm="जेड एस विशिनदसानी शहडोल (पेट्रोल पम्प)">
@@ -9704,7 +9705,7 @@ th {
             <td style="color: blue;">03/06/2026 </td>
             <td style="color: red;">3</td>
             <td style="color: red;">04/06/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="477" data-item="ATITHI VYAY IGP" data-firm="अजय किराना स्टोर्स">
@@ -9989,7 +9990,7 @@ th {
             <td style="color: blue;">16/06/2026 </td>
             <td style="color: red;">103</td>
             <td style="color: red;">19/06/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="485" data-item="TELEFONE CID" data-firm="A.O. B.S.N.L. Shahdol">
@@ -10008,7 +10009,7 @@ th {
             <td style="color: blue;">16/06/2026 </td>
             <td style="color: red;">95</td>
             <td style="color: red;">19/06/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="486" data-item="TELEFONE IGP" data-firm="A.O. B.S.N.L. Shahdol">
@@ -10027,7 +10028,7 @@ th {
             <td style="color: blue;">16/06/2026 </td>
             <td style="color: red;">96</td>
             <td style="color: red;">19/06/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="487" data-item="VYAV KARO DEF" data-firm="ओम कंसल्टेंसी शहडोल">
@@ -10046,7 +10047,7 @@ th {
             <td style="color: blue;">16/06/2026 </td>
             <td style="color: red;">97</td>
             <td style="color: red;">19/06/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="487" data-item="VYAV KARO DEF" data-firm="श्री राजेन्द्र मोहन दुबे, उपुअ (मुख्या0)">
@@ -10065,7 +10066,7 @@ th {
             <td style="color: blue;">16/06/2026 </td>
             <td style="color: red;">97</td>
             <td style="color: red;">19/06/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="488" data-item="PUS PA DEF" data-firm="मोले यादव न्यूज एजेंट शहडोल">
@@ -10084,7 +10085,7 @@ th {
             <td style="color: blue;">16/06/2026 </td>
             <td style="color: red;">98</td>
             <td style="color: red;">19/06/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="488" data-item="PUS PA DEF" data-firm="मोले यादव न्यूज एजेंट शहडोल">
@@ -10103,7 +10104,7 @@ th {
             <td style="color: blue;">16/06/2026 </td>
             <td style="color: red;">98</td>
             <td style="color: red;">19/06/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="488" data-item="PUS PA DEF" data-firm="मोले यादव न्यूज एजेंट शहडोल">
@@ -10122,7 +10123,7 @@ th {
             <td style="color: blue;">16/06/2026 </td>
             <td style="color: red;">98</td>
             <td style="color: red;">19/06/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="488" data-item="PUS PA DEF" data-firm="मोले यादव न्यूज एजेंट शहडोल">
@@ -10141,7 +10142,7 @@ th {
             <td style="color: blue;">16/06/2026 </td>
             <td style="color: red;">98</td>
             <td style="color: red;">19/06/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="488" data-item="PUS PA DEF" data-firm="मोले यादव न्यूज एजेंट शहडोल">
@@ -10160,7 +10161,7 @@ th {
             <td style="color: blue;">16/06/2026 </td>
             <td style="color: red;">98</td>
             <td style="color: red;">19/06/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="489" data-item="PUS PA IGP" data-firm="मोले यादव न्यूज एजेंट शहडोल">
@@ -10179,7 +10180,7 @@ th {
             <td style="color: blue;">16/06/2026 </td>
             <td style="color: red;">99</td>
             <td style="color: red;">19/06/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="489" data-item="PUS PA IGP" data-firm="मोले यादव न्यूज एजेंट शहडोल">
@@ -10198,7 +10199,7 @@ th {
             <td style="color: blue;">16/06/2026 </td>
             <td style="color: red;">99</td>
             <td style="color: red;">19/06/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="489" data-item="PUS PA IGP" data-firm="मोले यादव न्यूज एजेंट शहडोल">
@@ -10217,7 +10218,7 @@ th {
             <td style="color: blue;">16/06/2026 </td>
             <td style="color: red;">99</td>
             <td style="color: red;">19/06/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="489" data-item="PUS PA IGP" data-firm="मोले यादव न्यूज एजेंट शहडोल">
@@ -10236,7 +10237,7 @@ th {
             <td style="color: blue;">16/06/2026 </td>
             <td style="color: red;">99</td>
             <td style="color: red;">19/06/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="489" data-item="PUS PA IGP" data-firm="मोले यादव न्यूज एजेंट शहडोल">
@@ -10255,7 +10256,7 @@ th {
             <td style="color: blue;">16/06/2026 </td>
             <td style="color: red;">99</td>
             <td style="color: red;">19/06/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="491" data-item="ELECTRIC cctv DEF" data-firm="R.A.O.MPP KVV CL.">
@@ -10274,7 +10275,7 @@ th {
             <td style="color: blue;">16/06/2026 </td>
             <td style="color: red;">104</td>
             <td style="color: red;">19/06/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="492" data-item="ELECTRIC DEF" data-firm="R.A.O.MPP KVV CL.">
@@ -10293,7 +10294,7 @@ th {
             <td style="color: blue;">16/06/2026 </td>
             <td style="color: red;">105</td>
             <td style="color: red;">19/06/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="493" data-item="ELECTRIC CID" data-firm="R.A.O.MPP KVV CL.">
@@ -10312,7 +10313,7 @@ th {
             <td style="color: blue;">16/06/2026 </td>
             <td style="color: red;">100</td>
             <td style="color: red;">19/06/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="494" data-item="ELECTRIC IGP" data-firm="R.A.O.MPP KVV CL.">
@@ -10331,7 +10332,7 @@ th {
             <td style="color: blue;">16/06/2026 </td>
             <td style="color: red;">106</td>
             <td style="color: red;">19/06/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="495" data-item="GOP SUCH SAN DEF" data-firm="पुलिस अधीक्षक शहडोल">
@@ -10350,7 +10351,7 @@ th {
             <td style="color: blue;">16/06/2026 </td>
             <td style="color: red;">101</td>
             <td style="color: red;">19/06/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="496" data-item="DAKTAR DEF" data-firm="पोस्ट मास्टर मुख्य डाकघर शहडोल">
@@ -10369,7 +10370,7 @@ th {
             <td style="color: blue;">16/06/2026 </td>
             <td style="color: red;">94</td>
             <td style="color: red;">18/06/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="497" data-item="DAKTAR MAHILA" data-firm="पोस्ट मास्टर मुख्य डाकघर शहडोल">
@@ -10388,7 +10389,7 @@ th {
             <td style="color: blue;">16/06/2026 </td>
             <td style="color: red;">93</td>
             <td style="color: red;">18/06/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="498" data-item="PARIWAHAN DEF" data-firm="श्री विराट कैब्स शहडोल">
@@ -11262,7 +11263,7 @@ th {
             <td style="color: blue;">23/06/2026 </td>
             <td style="color: red;">118</td>
             <td style="color: red;">25/06/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="537" data-item="MCHINE ANU DEF" data-firm="विनायक कम्प्युटर एण्ड मोबाईल एसेसरीज">
@@ -14323,7 +14324,7 @@ th {
             <td style="color: blue;">01/07/2026 </td>
             <td style="color: red;">20</td>
             <td style="color: red;">03/07/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="576" data-item="VYAV KARO DEF" data-firm="सूरज लालवानी एसोसिएट्स शहडोल">
@@ -14342,7 +14343,7 @@ th {
             <td style="color: blue;">01/07/2026 </td>
             <td style="color: red;">20</td>
             <td style="color: red;">03/07/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="576" data-item="VYAV KARO DEF" data-firm="सूरज लालवानी एसोसिएट्स शहडोल">
@@ -14361,7 +14362,7 @@ th {
             <td style="color: blue;">01/07/2026 </td>
             <td style="color: red;">20</td>
             <td style="color: red;">03/07/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="576" data-item="VYAV KARO DEF" data-firm="सूरज लालवानी एसोसिएट्स शहडोल">
@@ -14380,7 +14381,7 @@ th {
             <td style="color: blue;">01/07/2026 </td>
             <td style="color: red;">20</td>
             <td style="color: red;">03/07/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="577" data-item="PUS PA DEF" data-firm="अशोक तिवारी न्यूज एजेंसी">
@@ -14399,7 +14400,7 @@ th {
             <td style="color: blue;">01/07/2026 </td>
             <td style="color: red;">15</td>
             <td style="color: red;">03/07/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="577" data-item="PUS PA DEF" data-firm="अशोक तिवारी न्यूज एजेंसी">
@@ -14418,7 +14419,7 @@ th {
             <td style="color: blue;">01/07/2026 </td>
             <td style="color: red;">15</td>
             <td style="color: red;">03/07/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="591" data-item="GST" data-firm="RESERVE BANK OF INDIA">
@@ -14437,7 +14438,7 @@ th {
             <td style="color: blue;">02/07/2026 </td>
             <td style="color: red;">8</td>
             <td style="color: red;">06/07/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="592" data-item="PARIWAHAN DEF" data-firm="संतोषी सिंह">
@@ -15292,7 +15293,7 @@ th {
             <td style="color: blue;">09/07/2026 </td>
             <td style="color: red;">53</td>
             <td style="color: red;">10/07/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="607" data-item="TELEFONE DEF" data-firm="A.O. B.S.N.L. Shahdol">
@@ -15311,7 +15312,7 @@ th {
             <td style="color: blue;">09/07/2026 </td>
             <td style="color: red;">52</td>
             <td style="color: red;">10/07/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="608" data-item="TELEFONE CID" data-firm="A.O. B.S.N.L. Shahdol">
@@ -15330,7 +15331,7 @@ th {
             <td style="color: blue;">09/07/2026 </td>
             <td style="color: red;">54</td>
             <td style="color: red;">10/07/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="609" data-item="ELECTRIC cctv DEF" data-firm="R.A.O.MPP KVV CL.">
@@ -15349,7 +15350,7 @@ th {
             <td style="color: blue;">09/07/2026 </td>
             <td style="color: red;">51</td>
             <td style="color: red;">10/07/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="642" data-item="ELECTRIC DEF" data-firm="R.A.O.MPP KVV CL.">
@@ -15368,7 +15369,7 @@ th {
             <td style="color: blue;">10/07/2026 </td>
             <td style="color: red;">82</td>
             <td style="color: red;">15/07/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="643" data-item="ELECTRIC IGP" data-firm="R.A.O.MPP KVV CL.">
@@ -15387,7 +15388,7 @@ th {
             <td style="color: blue;">10/07/2026 </td>
             <td style="color: red;">83</td>
             <td style="color: red;">15/07/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="644" data-item="ELECTRIC CID" data-firm="R.A.O.MPP KVV CL.">
@@ -15406,7 +15407,7 @@ th {
             <td style="color: blue;">10/07/2026 </td>
             <td style="color: red;">75</td>
             <td style="color: red;">15/07/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="673" data-item="VYAV KARO DEF" data-firm="श्री राजेन्द्र मोहन दुबे, उपुअ (मुख्या0)">
@@ -15425,7 +15426,7 @@ th {
             <td style="color: blue;">16/07/2026 </td>
             <td style="color: red;">98</td>
             <td style="color: red;">21/07/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="673" data-item="VYAV KARO DEF" data-firm="श्री राजेन्द्र मोहन दुबे, उपुअ (मुख्या0)">
@@ -15444,7 +15445,7 @@ th {
             <td style="color: blue;">16/07/2026 </td>
             <td style="color: red;">98</td>
             <td style="color: red;">21/07/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="676" data-item="FURNI KRAY DEF" data-firm="अनिक ट्रेडर्स शहडोल">
@@ -15501,7 +15502,7 @@ th {
             <td style="color: blue;">20/07/2026 </td>
             <td style="color: red;">99</td>
             <td style="color: red;">23/07/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="690" data-item="TRAINING DEF" data-firm="बर्गर प्वाईंट रेस्टोरेंट एण्ड कैफे">
@@ -15938,7 +15939,7 @@ th {
             <td style="color: blue;">03/08/2026 </td>
             <td style="color: red;">17</td>
             <td style="color: red;">04/08/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="749" data-item="GST" data-firm="RESERVE BANK OF INDIA">
@@ -15957,7 +15958,7 @@ th {
             <td style="color: blue;">03/08/2026 </td>
             <td style="color: red;">10</td>
             <td style="color: red;">04/08/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="801" data-item="TELEFONE DEF" data-firm="A.O. B.S.N.L. Shahdol">
@@ -15976,7 +15977,7 @@ th {
             <td style="color: blue;">12/08/2026 </td>
             <td style="color: red;">72</td>
             <td style="color: red;">14/08/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="802" data-item="TELEFONE CID" data-firm="A.O. B.S.N.L. Shahdol">
@@ -15995,7 +15996,7 @@ th {
             <td style="color: blue;">12/08/2026 </td>
             <td style="color: red;">69</td>
             <td style="color: red;">14/08/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="803" data-item="TELEFONE IGP" data-firm="A.O. B.S.N.L. Shahdol">
@@ -16014,7 +16015,7 @@ th {
             <td style="color: blue;">12/08/2026 </td>
             <td style="color: red;">70</td>
             <td style="color: red;">14/08/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="804" data-item="GOP SUCH SAN DEF" data-firm="पुलिस अधीक्षक शहडोल">
@@ -16033,7 +16034,7 @@ th {
             <td style="color: blue;">12/08/2026 </td>
             <td style="color: red;">71</td>
             <td style="color: red;">14/08/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="817" data-item="FREE FOOD DEF" data-firm="बिहारी भोजनालय">
@@ -16261,7 +16262,7 @@ th {
             <td style="color: blue;">20/08/2026 </td>
             <td style="color: red;">108</td>
             <td style="color: red;">21/08/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="819" data-item="ELECTRIC DEF" data-firm="R.A.O.MPP KVV CL.">
@@ -16280,7 +16281,7 @@ th {
             <td style="color: blue;">18/08/2026 </td>
             <td style="color: red;">94</td>
             <td style="color: red;">21/08/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="820" data-item="ELECTRIC CID" data-firm="R.A.O.MPP KVV CL.">
@@ -16299,7 +16300,7 @@ th {
             <td style="color: blue;">13/08/2026 </td>
             <td style="color: red;">73</td>
             <td style="color: red;">17/08/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="821" data-item="ELECTRIC IGP" data-firm="R.A.O.MPP KVV CL.">
@@ -16318,7 +16319,7 @@ th {
             <td style="color: blue;">13/08/2026 </td>
             <td style="color: red;">74</td>
             <td style="color: red;">18/08/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="822" data-item="TRAINING DEF" data-firm="बर्गर प्वाईंट रेस्टोरेंट एण्ड कैफे">
@@ -20769,7 +20770,7 @@ FVC Bill/200026928866</td>
             <td style="color: blue;">01/09/2026 </td>
             <td style="color: red;">21</td>
             <td style="color: red;">03/09/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="936" data-item="CEREMO DEF" data-firm="दिब्यांश इंटरप्राईजेज">
@@ -20826,7 +20827,7 @@ FVC Bill/200026928866</td>
             <td style="color: blue;">18/12/2026 </td>
             <td style="color: red;">3</td>
             <td style="color: red;">03/09/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="939" data-item="ATITHI VYAY DEF" data-firm="पवन जल पान गृह PAID BY उनि-अ विजय सिंह कोरचाम, पुअधी कार्यालय शहडोल">
@@ -21415,7 +21416,7 @@ FVC Bill/200026928866</td>
             <td style="color: blue;">11/09/2026 </td>
             <td style="color: red;">56</td>
             <td style="color: red;">16/09/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="975" data-item="VYAV KARO DEF" data-firm="ओम कंसल्टेंसी">
@@ -21434,7 +21435,7 @@ FVC Bill/200026928866</td>
             <td style="color: blue;">11/09/2026 </td>
             <td style="color: red;">57</td>
             <td style="color: red;">16/09/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="975" data-item="VYAV KARO DEF" data-firm="सूरज लालवानी">
@@ -21453,7 +21454,7 @@ FVC Bill/200026928866</td>
             <td style="color: blue;">11/09/2026 </td>
             <td style="color: red;">57</td>
             <td style="color: red;">16/09/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="975" data-item="VYAV KARO DEF" data-firm="सूरज लालवानी">
@@ -21472,7 +21473,7 @@ FVC Bill/200026928866</td>
             <td style="color: blue;">11/09/2026 </td>
             <td style="color: red;">57</td>
             <td style="color: red;">16/09/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="975" data-item="VYAV KARO DEF" data-firm="सूरज लालवानी">
@@ -21491,7 +21492,7 @@ FVC Bill/200026928866</td>
             <td style="color: blue;">11/09/2026 </td>
             <td style="color: red;">57</td>
             <td style="color: red;">16/09/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="976" data-item="TELEFONE DEF" data-firm="S.P. Sdl Resident Office PAID BY
@@ -21512,7 +21513,7 @@ SI(M) VIJAY SINGH KORCHAM</td>
             <td style="color: blue;">11/09/2026 </td>
             <td style="color: red;">62</td>
             <td style="color: red;">16/09/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="976" data-item="TELEFONE DEF" data-firm="A.O. B.S.N.L. Shahdol">
@@ -21531,7 +21532,7 @@ SI(M) VIJAY SINGH KORCHAM</td>
             <td style="color: blue;">11/09/2026 </td>
             <td style="color: red;">62</td>
             <td style="color: red;">16/09/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="977" data-item="TELEFONE CID" data-firm="A.O. B.S.N.L. Shahdol">
@@ -21550,7 +21551,7 @@ SI(M) VIJAY SINGH KORCHAM</td>
             <td style="color: blue;">11/09/2026 </td>
             <td style="color: red;">58</td>
             <td style="color: red;">16/09/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="978" data-item="TELEFONE IGP" data-firm="A.O. B.S.N.L. Shahdol">
@@ -21569,7 +21570,7 @@ SI(M) VIJAY SINGH KORCHAM</td>
             <td style="color: blue;">11/09/2026 </td>
             <td style="color: red;">59</td>
             <td style="color: red;">16/09/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="979" data-item="ELECTRIC DEF" data-firm="R.A.O.MPP KVV CL.">
@@ -21588,7 +21589,7 @@ SI(M) VIJAY SINGH KORCHAM</td>
             <td style="color: blue;">11/09/2026 </td>
             <td style="color: red;">63</td>
             <td style="color: red;">16/09/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="980" data-item="ELECTRIC DEF" data-firm="R.A.O.MPP KVV CL.">
@@ -21607,7 +21608,7 @@ SI(M) VIJAY SINGH KORCHAM</td>
             <td style="color: blue;">11/09/2026 </td>
             <td style="color: red;">64</td>
             <td style="color: red;">16/09/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="981" data-item="ELECTRIC CID" data-firm="R.A.O.MPP KVV CL.">
@@ -21626,7 +21627,7 @@ SI(M) VIJAY SINGH KORCHAM</td>
             <td style="color: blue;">11/09/2026 </td>
             <td style="color: red;">60</td>
             <td style="color: red;">16/09/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="982" data-item="ELECTRIC IGP" data-firm="R.A.O.MPP KVV CL.">
@@ -21645,7 +21646,7 @@ SI(M) VIJAY SINGH KORCHAM</td>
             <td style="color: blue;">11/09/2026 </td>
             <td style="color: red;">61</td>
             <td style="color: red;">16/09/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="990" data-item="SAFAI DEF" data-firm="स्टार फुड एसोसिएसन सतना">
@@ -26808,7 +26809,7 @@ SI(M) VIJAY SINGH KORCHAM</td>
             <td style="color: blue;">01/10/2026 </td>
             <td style="color: red;">8</td>
             <td style="color: red;">05/10/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1099" data-item="MTERIAL KRAY DEF" data-firm="देव इंटरप्राइजेज">
@@ -27803,7 +27804,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">14/10/2026 </td>
             <td style="color: red;">67</td>
             <td style="color: red;">19/10/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1165" data-item="TELEFONE CID" data-firm="A.O. B.S.N.L. Shahdol">
@@ -27822,7 +27823,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">14/10/2026 </td>
             <td style="color: red;">59</td>
             <td style="color: red;">16/10/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1166" data-item="TELEFONE IGP" data-firm="A.O. B.S.N.L. Shahdol">
@@ -27841,7 +27842,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">14/10/2026 </td>
             <td style="color: red;">60</td>
             <td style="color: red;">16/10/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1167" data-item="ELECTRIC DEF" data-firm="R.A.O.MPP KVV CL.">
@@ -27860,7 +27861,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">14/10/2026 </td>
             <td style="color: red;">64</td>
             <td style="color: red;">19/10/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1168" data-item="ELECTRIC DEF" data-firm="R.A.O.MPP KVV CL.">
@@ -27879,7 +27880,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">14/10/2026 </td>
             <td style="color: red;">65</td>
             <td style="color: red;">19/10/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1169" data-item="ELECTRIC CID" data-firm="R.A.O.MPP KVV CL.">
@@ -27898,7 +27899,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">14/10/2026 </td>
             <td style="color: red;">58</td>
             <td style="color: red;">16/10/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1170" data-item="ELECTRIC IGP" data-firm="R.A.O.MPP KVV CL.">
@@ -27917,7 +27918,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">14/10/2026 </td>
             <td style="color: red;">67</td>
             <td style="color: red;">19/10/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1177" data-item="PARIWAHAN DEF" data-firm="प्रमोद कुशवाहा">
@@ -30750,7 +30751,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">22/10/2026 </td>
             <td style="color: red;">123</td>
             <td style="color: red;">27/10/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1180" data-item="VYAV KARO DEF" data-firm="ब्रम्हदत्त सिंह एडवोकेट जबलपुर (श्री राजेन्द्र मोहन दुबे उप पुलिस अधीक्षक (मु0) द्वारा भुगतान)">
@@ -30769,7 +30770,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">22/10/2026 </td>
             <td style="color: red;">123</td>
             <td style="color: red;">27/10/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1180" data-item="VYAV KARO DEF" data-firm="अरविंद सिंह  एडवोकेट जबलपुर (श्री राजेन्द्र मोहन दुबे उप पुलिस अधीक्षक (मु0) द्वारा भुगतान)">
@@ -30788,7 +30789,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">22/10/2026 </td>
             <td style="color: red;">123</td>
             <td style="color: red;">27/10/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1180" data-item="VYAV KARO DEF" data-firm="अरविंद सिंह  एडवोकेट जबलपुर (श्री राजेन्द्र मोहन दुबे उप पुलिस अधीक्षक (मु0) द्वारा भुगतान)">
@@ -30807,7 +30808,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">22/10/2026 </td>
             <td style="color: red;">123</td>
             <td style="color: red;">27/10/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1180" data-item="VYAV KARO DEF" data-firm="अनुभव जैन  एडवोकेट जबलपुर (श्री राजेन्द्र मोहन दुबे उप पुलिस अधीक्षक (मु0) द्वारा भुगतान)">
@@ -30826,7 +30827,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">22/10/2026 </td>
             <td style="color: red;">123</td>
             <td style="color: red;">27/10/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1212" data-item="PARIWAHAN DEF" data-firm="श्री विराट कैब्स शहडोल">
@@ -31130,7 +31131,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">19/10/2026 </td>
             <td style="color: red;">93</td>
             <td style="color: red;">22/10/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1217" data-item="TELEFONE DEF" data-firm="पुलिस अधीक्षक शहडोल">
@@ -31149,7 +31150,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">19/10/2026 </td>
             <td style="color: red;">93</td>
             <td style="color: red;">22/10/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1218" data-item="ATITHI VYAY IGP" data-firm="पतंजलि आरोग्य केन्द्र शहडोल">
@@ -32422,7 +32423,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">27/10/2026 </td>
             <td style="color: red;">146</td>
             <td style="color: red;">30/10/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1269" data-item="GOP SUCH SAN DEF" data-firm="पुलिस अधीक्षक शहडोल">
@@ -32441,7 +32442,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">30/10/2026 </td>
             <td style="color: red;">10</td>
             <td style="color: red;">04/11/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1270" data-item="VYAV KARO DEF" data-firm="श्रीमती मृणाल ऐलकर (वकील) नई दिल्ली">
@@ -32460,7 +32461,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">30/10/2026 </td>
             <td style="color: red;">18</td>
             <td style="color: red;">04/11/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1270" data-item="VYAV KARO DEF" data-firm="श्रीमती मृणाल ऐलकर (वकील) नई दिल्ली">
@@ -32479,7 +32480,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">30/10/2026 </td>
             <td style="color: red;">18</td>
             <td style="color: red;">04/11/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1270" data-item="VYAV KARO DEF" data-firm="श्रीमती मृणाल ऐलकर (वकील) नई दिल्ली">
@@ -32498,7 +32499,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">30/10/2026 </td>
             <td style="color: red;">18</td>
             <td style="color: red;">04/11/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1270" data-item="VYAV KARO DEF" data-firm="नीलेश यादव एडवोकेट जबलपुर(श्री राजेन्द्र मोहन दुबे उप पुलिस अधीक्षक (मु0) द्वारा भुगतान)">
@@ -32517,7 +32518,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">30/10/2026 </td>
             <td style="color: red;">18</td>
             <td style="color: red;">04/11/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1270" data-item="VYAV KARO DEF" data-firm="श्री राहुल गुप्ता (एडवोकेट) हाई कोर्ट जबलपुर">
@@ -32536,7 +32537,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">30/10/2026 </td>
             <td style="color: red;">18</td>
             <td style="color: red;">04/11/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1286" data-item="PASU PA BHOJAN DEF" data-firm="डाग हैण्डलर रामबाबू भिलाला">
@@ -32574,7 +32575,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">04/11/2026 </td>
             <td style="color: red;">33</td>
             <td style="color: red;">06/11/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1287" data-item="PUS PA IGP" data-firm="मोले यादव न्यूज एजेंट शहडोल">
@@ -32593,7 +32594,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">04/11/2026 </td>
             <td style="color: red;">33</td>
             <td style="color: red;">06/11/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1287" data-item="PUS PA IGP" data-firm="मोले यादव न्यूज एजेंट शहडोल">
@@ -32612,7 +32613,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">04/11/2026 </td>
             <td style="color: red;">33</td>
             <td style="color: red;">06/11/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1287" data-item="PUS PA IGP" data-firm="मोले यादव न्यूज एजेंट शहडोल">
@@ -32631,7 +32632,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">04/11/2026 </td>
             <td style="color: red;">33</td>
             <td style="color: red;">06/11/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1288" data-item="PUS PA DEF" data-firm="मोले यादव न्यूज एजेंट शहडोल">
@@ -32650,7 +32651,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">04/11/2026 </td>
             <td style="color: red;">32</td>
             <td style="color: red;">06/11/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1288" data-item="PUS PA DEF" data-firm="मोले यादव न्यूज एजेंट शहडोल">
@@ -32669,7 +32670,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">04/11/2026 </td>
             <td style="color: red;">32</td>
             <td style="color: red;">06/11/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1288" data-item="PUS PA DEF" data-firm="मोले यादव न्यूज एजेंट शहडोल">
@@ -32688,7 +32689,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">04/11/2026 </td>
             <td style="color: red;">32</td>
             <td style="color: red;">06/11/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1288" data-item="PUS PA DEF" data-firm="मोले यादव न्यूज एजेंट शहडोल">
@@ -32707,7 +32708,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">04/11/2026 </td>
             <td style="color: red;">32</td>
             <td style="color: red;">06/11/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1289" data-item="GST" data-firm="RESERVE BANK OF INDIA">
@@ -32726,7 +32727,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">04/11/2026 </td>
             <td style="color: red;">24</td>
             <td style="color: red;">06/11/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1305" data-item="MCHINE ANU DEF" data-firm="वी के क्रिएशन">
@@ -32840,7 +32841,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">12/11/2026 </td>
             <td style="color: red;">60</td>
             <td style="color: red;">13/11/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1315" data-item="TELEFONE CID" data-firm="A.O. B.S.N.L. Shahdol">
@@ -32859,7 +32860,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">12/11/2026 </td>
             <td style="color: red;">58</td>
             <td style="color: red;">13/11/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1316" data-item="TELEFONE IGP" data-firm="A.O. B.S.N.L. Shahdol">
@@ -32878,7 +32879,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">12/11/2026 </td>
             <td style="color: red;">59</td>
             <td style="color: red;">13/11/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1319" data-item="ELECTRIC DEF" data-firm="R.A.O.MPP KVV CL.">
@@ -32897,7 +32898,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">17/11/2026 </td>
             <td style="color: red;">66</td>
             <td style="color: red;">20/11/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1320" data-item="ELECTRIC DEF" data-firm="R.A.O.MPP KVV CL.">
@@ -32916,7 +32917,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">17/11/2026 </td>
             <td style="color: red;">67</td>
             <td style="color: red;">20/11/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1321" data-item="ELECTRIC IGP" data-firm="R.A.O.MPP KVV CL.">
@@ -32935,7 +32936,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">17/11/2026 </td>
             <td style="color: red;">65</td>
             <td style="color: red;">20/11/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1322" data-item="ELECTRIC CID" data-firm="R.A.O.MPP KVV CL.">
@@ -32954,7 +32955,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">17/11/2026 </td>
             <td style="color: red;">62</td>
             <td style="color: red;">19/11/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1329" data-item="TELEFONE DEF" data-firm="पुलिस अधीक्षक शहडोल">
@@ -32973,7 +32974,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">18/11/2026 </td>
             <td style="color: red;">64</td>
             <td style="color: red;">19/11/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1330" data-item="GOP SUCH SAN DEF" data-firm="पुलिस अधीक्षक शहडोल">
@@ -32992,7 +32993,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">19/11/2026 </td>
             <td style="color: red;">79</td>
             <td style="color: red;">25/11/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1331" data-item="WHN ANU DEF" data-firm="फर्स्ट टाउन गैरेज शहडोल">
@@ -37096,7 +37097,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">02/12/2026 </td>
             <td style="color: red;">16</td>
             <td style="color: red;">04/12/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1392" data-item="GOP SUCH SAN DEF" data-firm="पुलिस अधीक्षक शहडोल">
@@ -37115,7 +37116,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">02/12/2026 </td>
             <td style="color: red;">17</td>
             <td style="color: red;">04/12/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1393" data-item="GST" data-firm="RESERVE BANK OF INDIA">
@@ -37134,7 +37135,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">02/12/2026 </td>
             <td style="color: red;">8</td>
             <td style="color: red;">04/12/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1411" data-item="WHN ANU DEF" data-firm="फर्स्ट टाउन गैरेज शहडोल">
@@ -37286,7 +37287,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">10/12/2026 </td>
             <td style="color: red;">74</td>
             <td style="color: red;">15/12/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1470" data-item="ELECTRIC DEF" data-firm="R.A.O.MPP KVV CL.">
@@ -37305,7 +37306,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">10/12/2026 </td>
             <td style="color: red;">75</td>
             <td style="color: red;">15/12/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1471" data-item="ELECTRIC CID" data-firm="R.A.O.MPP KVV CL.">
@@ -37324,7 +37325,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">10/12/2026 </td>
             <td style="color: red;">68</td>
             <td style="color: red;">15/12/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1472" data-item="ELECTRIC IGP" data-firm="R.A.O.MPP KVV CL.">
@@ -37343,7 +37344,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">10/12/2026 </td>
             <td style="color: red;">76</td>
             <td style="color: red;">15/12/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1473" data-item="TELEFONE DEF" data-firm="A.O. B.S.N.L. Shahdol">
@@ -37362,7 +37363,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">10/12/2026 </td>
             <td style="color: red;">77</td>
             <td style="color: red;">15/12/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1474" data-item="TELEFONE CID" data-firm="A.O. B.S.N.L. Shahdol">
@@ -37381,7 +37382,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">10/12/2026 </td>
             <td style="color: red;">70</td>
             <td style="color: red;">15/12/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1475" data-item="TELEFONE IGP" data-firm="A.O. B.S.N.L. Shahdol">
@@ -37400,7 +37401,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">10/12/2026 </td>
             <td style="color: red;">71</td>
             <td style="color: red;">15/12/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1476" data-item="FREE FOOD DEF" data-firm="बिकानेर स्वीट्स">
@@ -38217,7 +38218,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">14/12/2026 </td>
             <td style="color: red;">90</td>
             <td style="color: red;">17/12/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1516" data-item="TELEFONE DEF" data-firm="पुलिस अधीक्षक शहडोल">
@@ -38236,7 +38237,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">14/12/2026 </td>
             <td style="color: red;">91</td>
             <td style="color: red;">17/12/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1536" data-item="PARIWAHAN DEF" data-firm="राजन कुमार यादव">
@@ -39395,7 +39396,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">17/12/2026 </td>
             <td style="color: red;">0</td>
             <td style="color: red;">18/12/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1544" data-item="VYAV KARO DEF" data-firm="श्रीमती मृणाल ऐलकर (वकील) नई दिल्ली">
@@ -39414,7 +39415,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">17/12/2026 </td>
             <td style="color: red;">0</td>
             <td style="color: red;">18/12/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1544" data-item="VYAV KARO DEF" data-firm="श्रीमती मृणाल ऐलकर (वकील) नई दिल्ली">
@@ -39433,7 +39434,7 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">17/12/2026 </td>
             <td style="color: red;">0</td>
             <td style="color: red;">18/12/2026 </td>
-            <td style="color: blue;">CNTG </td>
+            <td style="color: blue;">BC </td>
 
 </tr> 
 <tr class="bill-row" data-bill="1545" data-item="KHAPNE WALA THANA" data-firm="अनिक ट्रेडर्स शहडोल">
@@ -40820,157 +40821,209 @@ FVC Bill/200027347045</td>
             <td style="color: blue;">18/12/2026 </td>
             <td style="color: red;">0</td>
             <td style="color: red;">18/12/2026 </td>
-            <td style="color: blue;">MT
-			</td>
-</tr>
+            <td style="color: blue;">MT </td>
+
+	</tr> 
      </tbody>
 </table>
-<div style="text-align: center; margin-top: 20px; padding: 10px; font-size: 13px; color: #555; border-top: 1px solid #ddd;">
-  अंतिम अपडेट (Last Updated): <span id="last-updated"></span>
-</div>
 
-<script>
-  const modDate = new Date(document.lastModified);
-  const options = { 
-    day: '2-digit', month: '2-digit', year: 'numeric', 
-    hour: '2-digit', minute: '2-digit', hour12: true 
-  };
-  document.getElementById("last-updated").innerText = modDate.toLocaleString('en-IN', options);
-</script>
-		<!-- ऊपर और नीचे जाने वाले बटन का डिज़ाइन (CSS) -->
-<style>
-  html {
-    scroll-behavior: smooth; /* पेज आराम से स्क्रॉल होगा */
-  }
-  .scroll-btn-container {
-    position: fixed;
-    top: 20px;
-    left: 15px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    z-index: 9999;
-  }
-  .scroll-btn {
-    background-color: #1a237e; /* आपकी टेबल की हेडिंग से मिलता-जुलता गहरा नीला रंग */
-    color: white;
-    border: none;
-    border-radius: 50%;
-    width: 42px;
-    height: 42px;
-    font-size: 20px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 3px 6px rgba(0,0,0,0.3);
-  }
-  .scroll-btn:active {
-    background-color: #b71c1c; /* क्लिक करने पर लाल रंग */
-  }
-</style>
+ 	<script>
+		function filterTable()	{
+    			var selectedRelated = document.getElementById("relatedFilter").value;
+    			var selectedItem = document.getElementById("itemFilter").value;
+    			var selectedFirm = document.getElementById("firmFilter").value;
+        			var selectedBill = document.getElementById("billFilter").value;
 
-<!-- स्क्रीन पर दिखने वाले बटन -->
-<div class="scroll-btn-container">
-  <button class="scroll-btn" onclick="goTop()" title="सबसे ऊपर जाएं">↑</button>
-  <button class="scroll-btn" onclick="goBottom()" title="सबसे नीचे जाएं">↓</button>
-</div>
+			var rows = document.getElementsByClassName("bill-row");
 
-<!-- बटन काम करने का कोड (JavaScript) -->
-<script>
-  function goTop() {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-  function goBottom() {
-    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-  }
-</script>
-<script>			
- // मुख्य फ़िल्टर फ़ंक्शन जो टेबल डेटा को अपडेट करता है
-function filterTable() {
-    var selectedBill = document.getElementById("billFilter").value;
-    var selectedItem = document.getElementById("itemFilter").value;
-    var selectedFirm = document.getElementById("firmFilter").value;
-    var selectedRelated = document.getElementById("RelatedFilter").value;
-    
-	var rows = document.getElementsByClassName("bill-row");
+    		for (var i = 0; i < rows.length; i++) 
+				{
+        			var rowRelated = rows[i].getAttribute("data-related");
+        			var rowItem = rows[i].getAttribute("data-item");
+        			var rowFirm = rows[i].getAttribute("data-firm");
+			var rowBill = rows[i].getAttribute("data-bill");
 
-    for (var i = 0; i < rows.length; i++) {
-        var rowBill = rows[i].getAttribute("data-bill");
-        var rowItem = rows[i].getAttribute("data-item");
-        var rowFirm = rows[i].getAttribute("data-firm");
-		var rowRelated = rows[i].getAttribute("data-Related");
+        			var relatedMatches = (selectedRelated === "all" || rowRelated === selectedRelated);
+        			var itemMatches = (selectedItem === "all" || rowItem === selectedItem);
+        			var firmMatches = (selectedFirm === "all" || rowFirm === selectedFirm);
+			var billMatches = (selectedBill === "all" || rowBill === selectedBill);
+
+        		if (relatedMatches && itemMatches && firmMatches && billMatches) 
+					{
+            			rows[i].style.display = ""; 
+        					} 
+		else 			{
+            			rows[i].style.display = "none"; 
+        					}
+    				}
+			}
+	</script>
+ 
+	
+
 		
-
-        var billMatches = (selectedBill === "all" || rowBill === selectedBill);
-        var itemMatches = (selectedItem === "all" || rowItem === selectedItem);
-        var firmMatches = (selectedFirm === "all" || rowFirm === selectedFirm);
-		var RelatedMatches = (selectedRelated === "all" || rowRelated === selectedRelated);
-
-        if (billMatches && itemMatches && firmMatches && relatedMatches) {
-            rows[i].style.display = ""; 
-        } else {
-            rows[i].style.display = "none"; 
-        }
-    }
-}
-		
-// नए सर्च बॉक्स को वेबपेज लोड होते ही ड्रॉप-डाउन के ठीक ऊपर जोड़ने का स्क्रिप्ट लॉजिक
+<script>
 window.addEventListener('DOMContentLoaded', () => {
-    setupDropdownSearch("billFilter", "बिल नंबर खोजें...");
-    setupDropdownSearch("itemFilter", "मद का नाम खोजें...");
-    setupDropdownSearch("firmFilter", "फर्म/विक्रेता खोजें...");
-	setupDropdownSearch("RelatedFilter", "संबंधित खोजें...");
+    // चारों ड्रॉप-डाउन के ऊपर सर्च बॉक्स जोड़ें
+    setupDropdownSearch('relatedFilter', 'संबंधित खोजें...');
+    setupDropdownSearch('itemFilter', 'मद का नाम खोजें...');
+    setupDropdownSearch('firmFilter', 'फर्म/विक्रेता खोजें...');
+    setupDropdownSearch('billFilter', 'बिल नंबर खोजें...');
+
+    // ड्रॉप-डाउन बदलने पर अपने आप फ़िल्टर चलाएं
+    ['relatedFilter', 'itemFilter', 'firmFilter', 'billFilter'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+            el.addEventListener('change', filterTable);
+        }
+    });
 });
 
 function setupDropdownSearch(dropdownId, placeholderText) {
     const selectEl = document.getElementById(dropdownId);
     if (!selectEl) return;
 
-    // सर्च के लिए एक नया इनपुट टेक्स्ट बॉक्स बनाएं
-    const inputEl = document.createElement("input");
-    inputEl.type = "text";
+    const inputEl = document.createElement('input');
+    inputEl.type = 'text';
     inputEl.placeholder = placeholderText;
-    inputEl.style.width = selectEl.offsetWidth ? (selectEl.offsetWidth - 16) + "px" : "234px";
-    inputEl.style.padding = "6px 8px";
-    inputEl.style.marginBottom = "5px";
-    inputEl.style.border = "1px solid #ccc";
-    inputEl.style.borderRadius = "4px";
-    inputEl.style.fontSize = "13px";
+    inputEl.style.width = selectEl.offsetWidth ? (selectEl.offsetWidth - 16) + 'px' : '234px';
+    inputEl.style.padding = '6px 8px';
+    inputEl.style.marginBottom = '5px';
+    inputEl.style.border = '1px solid #ccc';
+    inputEl.style.borderRadius = '4px';
+    inputEl.style.fontSize = '13px';
 
-    // इस सर्च बॉक्स को ड्रॉप-डाउन के ठीक पहले जोड़ें
     selectEl.parentNode.insertBefore(inputEl, selectEl);
 
-    // जैसे ही यूजर सर्च बॉक्स में टाइप करे, लिस्ट को फ़िल्टर करें
-    inputEl.addEventListener("input", function() {
-        const filterText = this.value.toLowerCase();
+    inputEl.addEventListener('input', function() {
+        const filterText = this.value.toLowerCase().trim();
         const options = selectEl.options;
         let firstVisibleSet = false;
 
         for (let i = 0; i < options.length; i++) {
-            // 'सभी दिखाएं' विकल्प को हमेशा चालू रखें
-            if (options[i].value === "all") continue; 
-
+            if (options[i].value === 'all') continue;
             const text = options[i].text.toLowerCase();
             if (text.includes(filterText)) {
-                options[i].style.display = ""; // मैच होने पर दिखाएं
+                options[i].style.display = '';
                 if (!firstVisibleSet) {
-                    // यूजर की सुविधा के लिए पहले मैचिंग विकल्प को ऑटो-सलेक्ट करें
                     selectEl.value = options[i].value;
                     firstVisibleSet = true;
                 }
             } else {
-                options[i].style.display = "none"; // मैच न होने पर छुपाएं
+                options[i].style.display = 'none';
             }
         }
-        
-        // अगर सर्च बॉक्स पूरा खाली हो जाए तो 'सभी' विकल्प वापस सेट करें
-        if (filterText === "") {
-            selectEl.value = "all";
+
+        if (filterText === '') {
+            selectEl.value = 'all';
         }
-        
-        // मुख्य टेबल डेटा को तुरंत रिफ्रेश करें
+
         filterTable();
     });
 }
+
+function filterTable() {
+    var selectedRelated = document.getElementById("relatedFilter").value.trim().toLowerCase();
+    var selectedItem = document.getElementById("itemFilter").value.trim().toLowerCase();
+    var selectedFirm = document.getElementById("firmFilter").value.trim().toLowerCase();
+    var selectedBill = document.getElementById("billFilter").value.trim().toLowerCase();
+
+    var table = document.querySelector("table");
+    if (!table) return;
+    var rows = table.querySelectorAll("tbody tr");
+
+    for (var i = 0; i < rows.length; i++) {
+        var cells = rows[i].getElementsByTagName("td");
+        if (cells.length < 16) continue;
+
+        // आपकी टेबल के सटीक कॉलम नंबर के अनुसार डेटा निकालना
+        var billText = cells[0].textContent.trim().toLowerCase();      // कॉलम 1: बिल नंबर
+        var itemText = cells[2].textContent.trim().toLowerCase();      // कॉलम 3: मद का नाम
+        var firmText = cells[4].textContent.trim().toLowerCase();      // कॉलम 5: Name and Address
+        var relatedText = cells[15].textContent.trim().toLowerCase();  // कॉलम 16: RELATED (RK, RI, MT, BC)
+
+        // मिलान की जांच (RK/RI जैसे संयुक्त नामों के लिए includes का उपयोग)
+        var relatedMatches = (selectedRelated === "all" || relatedText.includes(selectedRelated));
+        var itemMatches = (selectedItem === "all" || itemText === selectedItem);
+        var firmMatches = (selectedFirm === "all" || firmText === selectedFirm);
+        var billMatches = (selectedBill === "all" || billText === selectedBill);
+
+        if (relatedMatches && itemMatches && firmMatches && billMatches) {
+            rows[i].style.display = "";
+        } else {
+            rows[i].style.display = "none";
+        }
+    }
+}
 </script>
+
+
+
+
+
+
+
+
+	<div style="text-align: center; margin-top: 20px; padding: 10px; font-size: 13px; color: #555; border-top: 1px solid #ddd;">
+  		अंतिम अपडेट (Last Updated): <span id="last-updated"></span>
+	</div>
+	
+	<script>
+  		const modDate = new Date(document.lastModified);
+  		const options = { 
+    		day: '2-digit', month: '2-digit', year: 'numeric', 
+    		hour: '2-digit', minute: '2-digit', hour12: true 
+  		};
+  		document.getElementById("last-updated").innerText = modDate.toLocaleString('en-IN', options);
+	</script>
+
+
+	<!-- ऊपर और नीचे जाने वाले बटन का डिज़ाइन (CSS) -->
+		<style>
+  			html { 
+			scroll-behavior: smooth; /* पेज आराम से स्क्रॉल होगा */
+ 			}
+  			.scroll-btn-container {
+    					position: fixed;
+    					top: 20px;
+    					left: 15px;
+    					display: flex;
+    					flex-direction: column;
+    					gap: 8px;
+    					z-index: 9999;
+  					}
+  			.scroll-btn {
+    					background-color: #1a237e; /* आपकी टेबल की हेडिंग से मिलता-जुलता गहरा नीला रंग */
+    					color: white;
+    					border: none;
+    					border-radius: 50%;
+    					width: 42px;
+    					height: 42px;
+    					font-size: 20px;
+    					font-weight: bold;
+    					cursor: pointer;
+    					box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+  				}
+  			.scroll-btn:active {
+    					background-color: #b71c1c; /* क्लिक करने पर लाल रंग */
+  				}
+	</style>
+
+	<!-- स्क्रीन पर दिखने वाले बटन -->
+	<div class="scroll-btn-container">
+  		<button class="scroll-btn" onclick="goTop()" title="सबसे ऊपर जाएं">↑</button>
+  		<button class="scroll-btn" onclick="goBottom()" title="सबसे नीचे जाएं">↓</button>
+	</div>
+
+	<!-- बटन काम करने का कोड (JavaScript) -->
+	<script>
+  		function goTop() {
+    		window.scrollTo({ top: 0, behavior: 'smooth' });
+  		}
+  		function goBottom() {
+    		window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+  		}
+	</script>
+
 </body>
 </html>
